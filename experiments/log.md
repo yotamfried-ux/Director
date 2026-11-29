@@ -103,3 +103,10 @@ Format: `experiments/template.md`. Qualitative entries are Yotam's feedback in c
 - **Metric:** completion share and contact/project clicks per card view vs other cards; min 3 per arm.
 - **Evidence:** none; not published.
 - **Decision:** pending Yotam.
+
+### EXP-012 — Tori reels batch 2026-11-30: pain-first (A) vs loss-recovery (B) vs control (C) hook (2026-11-29, delivered for approval, not published)
+- **Product / asset:** Tori, three reels (ToriReel-p1..p3), slots rotated (p3 A 07:45, p1 B 12:30, p2 C 20:30).
+- **Hypothesis:** the pain-first hook (p1) holds viewers past 3 seconds more often than the other two; hooks and pillars differ, so this is a lead, not a clean test.
+- **Metric:** 3-second view rate and saves/shares per reel against the account's own median; at least 3 reels per arm before any reading; slot effects confounded, no signal under 10 per slot.
+- **Evidence:** none; nothing published, no insights connected.
+- **Decision:** pending Yotam's approval on the D2R approvals screen. Next proposed experiment (draft only): same story, two hooks, one change (EXP-013, after 9 published reels).
