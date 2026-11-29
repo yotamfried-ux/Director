@@ -12,3 +12,8 @@
 - Marketable core from the n8n spec: evidence over agent claims, one request = one run, separate investigator/verifier roles, failure loop, runs only on request and stops for approval; no outcome numbers exist.
 - qa-gate: end every scene drift with continuous linear motion, not an eased stop (frozen tail fail); keep dimmed text at opacity >= 0.5.
 - Lint gate lints all drafts of the day against the product slug: product video runs fail it when other drafts exist; scope it per run.
+
+## 2026-11-29 (marketing-20261129142408, three Tori reels for 2026-11-30)
+- Reels batch built in src/ToriReels.tsx (ToriReel-p1..p3): pain-first booking, waitlist offer, owner day/week/reports; all labels from messages/he.json; delivered to D2R as publication records with media on the media-assets branch.
+- swangle glitch: avoid zero-value blur filters, render with --concurrency=1; qa-gate flags the glitch as isolated hard cuts.
+- Sandbox needs apt tesseract-ocr-heb and pip pillow/numpy for the active python3.

@@ -1,0 +1,6 @@
+{"type":"asset","id":"af20c53cf7e2","product":"tori","kind":"clip","path":"tori/tori-reel-batch-p1.mp4","source":"Remotion ToriReel-p1 (src/ToriReels.tsx): real shots public/shots 2026-11-21 + motion graphics from real he.json labels, demo data","added":"2026-11-29"}
+{"type":"asset","id":"f94708017df8","product":"tori","kind":"clip","path":"tori/tori-reel-batch-p2.mp4","source":"Remotion ToriReel-p2 (src/ToriReels.tsx): real shots public/shots 2026-11-21 + motion graphics from real he.json labels, demo data","added":"2026-11-29"}
+{"type":"asset","id":"5fcd146ff0f2","product":"tori","kind":"clip","path":"tori/tori-reel-batch-p3.mp4","source":"Remotion ToriReel-p3 (src/ToriReels.tsx): real shots public/shots 2026-11-21 + motion graphics from real he.json labels, demo data","added":"2026-11-29"}
+{"type":"use","id":"af20c53cf7e2","post":"tori-reel-2026-11-30-p1","at":"2026-11-29"}
+{"type":"use","id":"f94708017df8","post":"tori-reel-2026-11-30-p2","at":"2026-11-29"}
+{"type":"use","id":"5fcd146ff0f2","post":"tori-reel-2026-11-30-p3","at":"2026-11-29"}
