@@ -73,7 +73,7 @@ const ReelShell: React.FC<{l1: string; l2: string; caps: Cap[]; demo?: [number, 
   return (
     <AbsoluteFill style={{fontFamily, background: BG}}>
       <Background accent={ACCENT} bg={BG} f={f * 1.3} />
-      <AbsoluteFill style={{opacity: bodyOut}}>{body(f)}</AbsoluteFill>
+      <AbsoluteFill style={{opacity: bodyOut, transform: `scale(${lerp(1, 1.035, f / total)})`}}>{body(f)}</AbsoluteFill>
       <Hook l1={l1} l2={l2} />
       <AbsoluteFill style={{opacity: bodyOut}}>
         {caps.map((c) => <Caption key={c.a} cap={c} f={f} />)}
@@ -92,7 +92,7 @@ const PhoneShot: React.FC<{f: number; a: number; d: number; shots: {src: string;
   const rotY = lerp(-14, -6, prog(t, 0, d)), rotX = lerp(8, 3, prog(t, 0, d));
   if (k <= 0.001 || out >= 0.999) return null;
   return (
-    <AbsoluteFill style={{perspective: 2600, opacity: k * (1 - out), filter: `blur(${(1 - k) * 10 + out * 10}px)`}}>
+    <AbsoluteFill style={{perspective: 2600, opacity: k * (1 - out)}}>
       <div style={{position: 'absolute', left: '50%', top: '50%', transform: `translate(-50%,-50%) translate(${x}px, ${y + float}px) rotateY(${rotY}deg) rotateX(${rotX}deg) scale(${lerp(0.92, 1, k) * lerp(1, 1.05, prog(t, 0, d))})`}}>
         <Phone h={h} accent={ACCENT} glow={1}>
           {shots.map((s, i) => <Shot key={s.src} src={s.src} opacity={i === 0 ? 1 : prog(f, a + s.at, a + s.at + 20)} />)}
@@ -254,7 +254,7 @@ const MonitorScene: React.FC<{f: number}> = ({f}) => {
   if (k <= 0.001 || out >= 0.999) return null;
   const float = Math.sin(f / 26) * 5;
   return (
-    <AbsoluteFill style={{perspective: 2600, opacity: k * (1 - out), filter: `blur(${(1 - k) * 10 + out * 10}px)`}}>
+    <AbsoluteFill style={{perspective: 2600, opacity: k * (1 - out)}}>
       <div style={{position: 'absolute', left: '50%', top: '50%', transform: `translate(-50%,-50%) translate(${lerp(-60, 0, k) - 20}px, ${-250 + float}px) rotateY(${lerp(22, 12, prog(t, 0, d))}deg) rotateX(3deg) scale(${lerp(0.9, 1.02, prog(t, 0, d))})`}}>
         <Monitor w={1040} accent={ACCENT}>
           <Shot src="d-week.png" style={{filter: 'brightness(1.2) contrast(1.05)'}} />
