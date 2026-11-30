@@ -26,3 +26,4 @@
 {"agent":"marketing","status":"partial","started":"2026-11-26T19:37:36Z","finished":"2026-11-26T19:49:58Z","seconds":742,"outputs":6,"checks_pass":2,"checks_fail":1,"note":"site video benchmark; lint gate scope"}
 {"agent":"marketing","status":"partial","started":"2026-11-26T19:37:36.729Z","finished":"2026-11-26T19:49:58.390Z","seconds":742,"checks_pass":2,"checks_fail":1,"note":""}
 {"agent":"marketing","status":"partial","started":"2026-11-30T14:24:00Z","finished":"2026-11-30T14:43:43Z","seconds":1183,"outputs":3,"checks_pass":3,"checks_fail":0,"note":"3 reels sent to D2R; shell produce stage not closable (master var, unread skills)"}
+{"agent":"marketing","status":"partial","started":"2026-11-30T14:24:36.094Z","finished":"2026-11-30T14:43:45.787Z","seconds":1150,"checks_pass":0,"checks_fail":0,"note":""}
