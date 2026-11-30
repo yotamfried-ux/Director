@@ -12,3 +12,9 @@
 - Marketable core from the n8n spec: evidence over agent claims, one request = one run, separate investigator/verifier roles, failure loop, runs only on request and stops for approval; no outcome numbers exist.
 - qa-gate: end every scene drift with continuous linear motion, not an eased stop (frozen tail fail); keep dimmed text at opacity >= 0.5.
 - Lint gate lints all drafts of the day against the product slug: product video runs fail it when other drafts exist; scope it per run.
+
+## 2026-11-30 (marketing-20261130142436, three Tori reels for 2026-12-01)
+- Remotion swangle: no blur or opacity fades on perspective (3D) layers; slide them out instead. qa-gate reports the glitch as hard cuts.
+- Hebrew hook lines: 100 px, two lines, max width 1000.
+- Waitlist offer copy is verbatim in messages/he.json of the Tori repo.
+- The shell's produce stage cannot close for a batch of reels while master=reels is not a file.

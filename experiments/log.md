@@ -103,3 +103,11 @@ Format: `experiments/template.md`. Qualitative entries are Yotam's feedback in c
 - **Metric:** completion share and contact/project clicks per card view vs other cards; min 3 per arm.
 - **Evidence:** none; not published.
 - **Decision:** pending Yotam.
+
+### EXP-012 — Tori reels 2026-12-01: pain-first hooks vs neutral promise hook (drafted 2026-11-30, awaiting Yotam's approval on D2R)
+- **Product / asset:** Tori, three reels `tori-reel-2026-12-01-p1..p3` (reminder, waitlist, daily overview), 15-16 s, 1080x1920, music: Elevate Inspirate (CC0) at three offsets.
+- **Hypothesis:** pain-first hooks (p1 "הלקוח לא הגיע? שוב?", p2 "ביטול ברגע האחרון? המקום לא נשאר ריק.") hold viewers past 3 s more than the neutral promise hook (p3 "כל התורים של היום. במבט אחד.").
+- **Variants:** A = p1+p2 pain-first · B = p3 neutral. Confounded with feature and slot (p2 A 07:45, p3 B 12:30, p1 C 20:30), so it is a lead, not a test.
+- **Metric:** 3-second view rate vs account median; at least 3 reels per arm before any reading; gap under 5 points = no signal.
+- **Evidence:** none yet; nothing published.
+- **Decision:** pending Yotam. Proposed next experiment: same reminder reel with a builder-first hook, to separate hook from feature.
