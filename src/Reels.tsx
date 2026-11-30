@@ -67,19 +67,19 @@ const Outro: React.FC<{f: number; start: number; total: number}> = ({f, start, t
 };
 
 /** Wraps hook + body + captions + outro with a drifting background. `body` receives the absolute frame. */
-const ReelShell: React.FC<{l1: string; l2: string; caps: Cap[]; demo?: [number, number]; total: number; outroAt: number; body: (f: number) => React.ReactNode}> = ({l1, l2, caps, demo, total, outroAt, body}) => {
+const ReelShell: React.FC<{bare?: boolean; l1: string; l2: string; caps: Cap[]; demo?: [number, number]; total: number; outroAt: number; body: (f: number) => React.ReactNode}> = ({bare, l1, l2, caps, demo, total, outroAt, body}) => {
   const f = useCurrentFrame();
   const bodyOut = 1 - prog(f, outroAt - 6, outroAt + 14);
   return (
     <AbsoluteFill style={{fontFamily, background: BG}}>
       <Background accent={ACCENT} bg={BG} f={f * 1.3} />
       <AbsoluteFill style={{opacity: bodyOut, transform: `scale(${lerp(1, 1.035, f / total)})`}}>{body(f)}</AbsoluteFill>
-      <Hook l1={l1} l2={l2} />
+      {!bare && <Hook l1={l1} l2={l2} />}
       <AbsoluteFill style={{opacity: bodyOut}}>
-        {caps.map((c) => <Caption key={c.a} cap={c} f={f} />)}
-        {demo && <DemoTag f={f} a={demo[0]} b={demo[1]} />}
+        {!bare && caps.map((c) => <Caption key={c.a} cap={c} f={f} />)}
+        {!bare && demo && <DemoTag f={f} a={demo[0]} b={demo[1]} />}
       </AbsoluteFill>
-      <Outro f={f} start={outroAt} total={total} />
+      {!bare && <Outro f={f} start={outroAt} total={total} />}
       <AbsoluteFill style={{background: BG, opacity: 1 - prog(f, 0, 4)}} />
     </AbsoluteFill>
   );
@@ -92,8 +92,8 @@ const PhoneShot: React.FC<{f: number; a: number; d: number; shots: {src: string;
   const rotY = lerp(-14, -6, prog(t, 0, d)), rotX = lerp(8, 3, prog(t, 0, d));
   if (k <= 0.001 || out >= 0.999) return null;
   return (
-    <AbsoluteFill style={{perspective: 2600, opacity: k * (1 - out)}}>
-      <div style={{position: 'absolute', left: '50%', top: '50%', transform: `translate(-50%,-50%) translate(${x}px, ${y + float}px) rotateY(${rotY}deg) rotateX(${rotX}deg) scale(${lerp(0.92, 1, k) * lerp(1, 1.05, prog(t, 0, d))})`}}>
+    <AbsoluteFill style={{perspective: 2600, opacity: k}}>
+      <div style={{position: 'absolute', left: '50%', top: '50%', transform: `translate(-50%,-50%) translate(${x}px, ${y + float + out * out * 1500}px) rotateY(${rotY}deg) rotateX(${rotX}deg) scale(${lerp(0.92, 1, k) * lerp(1, 1.05, prog(t, 0, d))})`}}>
         <Phone h={h} accent={ACCENT} glow={1}>
           {shots.map((s, i) => <Shot key={s.src} src={s.src} opacity={i === 0 ? 1 : prog(f, a + s.at, a + s.at + 20)} />)}
           <Sheen f={f * 1.5} />
@@ -130,8 +130,8 @@ const ReminderCard: React.FC<{f: number}> = ({f}) => {
     </AbsoluteFill>
   );
 };
-export const Reel1: React.FC = () => (
-  <ReelShell
+export const Reel1: React.FC<{bare?: boolean}> = ({bare}) => (
+  <ReelShell bare={bare}
     l1="הלקוח לא הגיע?" l2="שוב?" total={REEL1_FRAMES} outroAt={376}
     caps={[{t: 'תזכורת אוטומטית יום לפני', a: 70, b: 134}, {t: 'אישור הגעה בלחיצה אחת', a: 138, b: 200}, {t: 'וכל התורים מסודרים ביומן שלכם', a: 214, b: 372}]}
     demo={[214, 372]}
@@ -190,8 +190,8 @@ const OfferCard: React.FC<{f: number}> = ({f}) => {
     </AbsoluteFill>
   );
 };
-export const Reel2: React.FC = () => (
-  <ReelShell
+export const Reel2: React.FC<{bare?: boolean}> = ({bare}) => (
+  <ReelShell bare={bare}
     l1="ביטול ברגע האחרון?" l2="המקום לא נשאר ריק." total={REEL2_FRAMES} outroAt={376}
     caps={[{t: 'התור שהתפנה מוצע לראשון ברשימה', a: 70, b: 190}, {t: 'ההצעה נשלחת באימייל, לזמן מוגבל', a: 206, b: 372}]}
     demo={[206, 372]}
@@ -233,8 +233,8 @@ const ReportCard: React.FC<{f: number}> = ({f}) => {
     </AbsoluteFill>
   );
 };
-export const Reel3: React.FC = () => (
-  <ReelShell
+export const Reel3: React.FC<{bare?: boolean}> = ({bare}) => (
+  <ReelShell bare={bare}
     l1="כל התורים של היום." l2="במבט אחד." total={REEL3_FRAMES} outroAt={406}
     caps={[{t: 'תורים, תפוסה ושעות פנויות להיום', a: 70, b: 184}, {t: 'יומן יומי, שבועי וחודשי', a: 200, b: 290}, {t: 'דוחות והורדה ל-Excel', a: 306, b: 400}]}
     demo={[70, 400]}
@@ -254,8 +254,8 @@ const MonitorScene: React.FC<{f: number}> = ({f}) => {
   if (k <= 0.001 || out >= 0.999) return null;
   const float = Math.sin(f / 26) * 5;
   return (
-    <AbsoluteFill style={{perspective: 2600, opacity: k * (1 - out)}}>
-      <div style={{position: 'absolute', left: '50%', top: '50%', transform: `translate(-50%,-50%) translate(${lerp(-60, 0, k) - 20}px, ${-250 + float}px) rotateY(${lerp(22, 12, prog(t, 0, d))}deg) rotateX(3deg) scale(${lerp(0.9, 1.02, prog(t, 0, d))})`}}>
+    <AbsoluteFill style={{perspective: 2600, opacity: k}}>
+      <div style={{position: 'absolute', left: '50%', top: '50%', transform: `translate(-50%,-50%) translate(${lerp(-60, 0, k) - 20}px, ${-250 + float - out * out * 1500}px) rotateY(${lerp(22, 12, prog(t, 0, d))}deg) rotateX(3deg) scale(${lerp(0.9, 1.02, prog(t, 0, d))})`}}>
         <Monitor w={1040} accent={ACCENT}>
           <Shot src="d-week.png" style={{filter: 'brightness(1.2) contrast(1.05)'}} />
           <Sheen f={f * 1.5} strength={0.7} />
