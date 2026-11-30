@@ -16,6 +16,7 @@ import {ChurnOverview} from './ChurnOverview';
 import {AgentSystemSite} from './AgentSystem';
 import {AgentSystemShell} from './AgentSystemShell';
 import {AgentSystemBench, BENCH_FRAMES} from './AgentSystemBench';
+import {Reel1, Reel2, Reel3, REEL1_FRAMES, REEL2_FRAMES, REEL3_FRAMES} from './Reels';
 
 const defaults: PromoProps = {
   name: 'TORI',
@@ -46,6 +47,9 @@ const showcaseHe: ShowcaseProps = {
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="ToriReel1-reminder" component={Reel1} durationInFrames={REEL1_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ToriReel2-waitlist" component={Reel2} durationInFrames={REEL2_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ToriReel3-overview" component={Reel3} durationInFrames={REEL3_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="AgentSystemBench-he" component={AgentSystemBench} durationInFrames={BENCH_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="AgentSystemShell-he" component={AgentSystemShell} durationInFrames={900} fps={30} width={1920} height={1080} />
     <Composition id="AgentSystem-site-he" component={AgentSystemSite} durationInFrames={900} fps={30} width={1920} height={1080} />

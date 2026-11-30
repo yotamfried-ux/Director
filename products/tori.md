@@ -18,6 +18,8 @@
 - Google Calendar sync; WhatsApp contact button; slug redirects; settings revisions/undo (see docs; mention only if shown).
 - Quality evidence: 688 unit tests passing at last audit; race-free booking under load (60 concurrent requests on 12 slots → exactly 12 bookings). Use sparingly and only with Yotam's OK.
 
+- **Re-checked 2026-11-30** against `messages/he.json` (repo HEAD 57f30cb, 26 Nov): waitlist offer page labels "התפנה תור בשבילכם!", "התור שמור לכם עד {time}. אחרי זה הוא עובר לממתין הבא.", "אישור התור", "התור נקבע" and owner nav "רשימת המתנה" exist; the offer is sent by email. Used in reels v7 (`products/tori-script-v7.md`). Live site not re-checked.
+
 ## Forbidden / not to advertise (as of 2026-11-24 — may change with development)
 - **Payments, invoicing, card checkout** — skeleton/fake provider only.
 - Anything about SMS reminders (reminders are email today; WhatsApp is a contact button).
