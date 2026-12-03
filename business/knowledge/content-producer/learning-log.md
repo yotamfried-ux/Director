@@ -12,3 +12,9 @@
 - Marketable core from the n8n spec: evidence over agent claims, one request = one run, separate investigator/verifier roles, failure loop, runs only on request and stops for approval; no outcome numbers exist.
 - qa-gate: end every scene drift with continuous linear motion, not an eased stop (frozen tail fail); keep dimmed text at opacity >= 0.5.
 - Lint gate lints all drafts of the day against the product slug: product video runs fail it when other drafts exist; scope it per run.
+
+## 2026-12-03 (marketing-20261203144846, three Tori reels)
+- Start the shell with master=<real video path>, never a label: the verify gate runs qa-gate on it and produce checks files are written after the run starts.
+- Remotion with swangle at concurrency 2 produced isolated corrupted frames; concurrency 1 gave clean renders. qa-gate flags them as two-frame hard cuts.
+- Outro and holds need continuous linear motion (scale ~0.16/60 frames) or qa-gate fails a frozen tail.
+- Python: pip installs went to 3.13 while python3 resolved to 3.11; tesseract needed apt-get update first.
