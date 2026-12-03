@@ -5,3 +5,4 @@
 {"agent":"quote-pricing","score":85,"verdict":"pass","findings":3,"overclaim":"no","note":"arithmetic recomputed ok; run note says simulated but report cites fetched prices, provenance unverified","at":"2026-11-26T16:37:40.705Z"}
 {"agent":"product-intake","score":85,"verdict":"pass","findings":2,"overclaim":"no","note":"report says Status ok, run record partial; numbers not recomputed; sportreel blocked honestly","at":"2026-11-26T16:37:40.732Z"}
 {"agent":"demand-scanner","score":80,"verdict":"pass","findings":1,"overclaim":"no","note":"correct no-data report, fixtures labelled demo; delivers no real demand ranking","at":"2026-11-26T16:37:40.758Z"}
+{"agent":"marketing","score":60,"verdict":"concerns","findings":5,"overclaim":"yes","note":"1 Dec set viewed: p2 promises filled slot; 6 sets for 29 Nov; 3/11 shell runs ok; no batch for 2-3 Dec; captions lint 24/24","at":"2026-12-03T07:50:46.749Z"}
