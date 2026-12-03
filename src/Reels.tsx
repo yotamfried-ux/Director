@@ -54,7 +54,7 @@ const Outro: React.FC<{f: number; a: number; line: string}> = ({f, a, line}) => 
   if (React.useContext(PosterCtx)) return null;
   const u = prog(f, a, a + 26), drift = (f - a) / 60; // linear, never eases to a stop
   return (
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: u, transform: `scale(${1 + drift * 0.09})`}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: u, transform: `scale(${1 + drift * 0.16}) translateY(${-drift * 30}px)`}}>
       <div style={{direction: 'rtl', textAlign: 'center', fontFamily}}>
         <div style={{fontWeight: 800, fontSize: 104, color: '#f2fffc', marginBottom: 40, lineHeight: 1.2, whiteSpace: 'pre-line'}}>{line}</div>
         <div style={{fontWeight: 800, fontSize: 150, letterSpacing: 10, color: ACCENT, textShadow: `0 0 60px ${ACCENT}66`}}>TORI</div>
@@ -141,7 +141,7 @@ const WaitlistScene: React.FC<{f: number; a: number; b: number}> = ({f, a, b}) =
   return (
     <Scene f={f} a={a} b={b}>
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
-        <div style={{...card, width: 940, transform: 'scale(1.04)', border: `2px solid ${col}99`}}>
+        <div style={{...card, width: 940, transform: `scale(${1.04 + L * 0.0004})`, border: `2px solid ${col}99`}}>
           <div style={{fontFamily, fontWeight: 800, fontSize: 48, color: ACCENT, marginBottom: 24}}>רשימת המתנה</div>
           <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
             <div>
@@ -170,7 +170,7 @@ const ReminderScene: React.FC<{f: number; a: number; b: number}> = ({f, a, b}) =
   return (
     <Scene f={f} a={a} b={b}>
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
-        <div style={{...card, width: 940, transform: 'scale(1.04)', border: `2px solid ${ACCENT}99`}}>
+        <div style={{...card, width: 940, transform: `scale(${1.04 + L * 0.0004})`, border: `2px solid ${ACCENT}99`}}>
           <div style={{fontFamily, fontWeight: 800, fontSize: 48, color: ACCENT, marginBottom: 26}}>תזכורת אוטומטית</div>
           <div style={{fontFamily, fontWeight: 600, fontSize: 56, lineHeight: 1.3, color: '#e6f6f3', background: 'rgba(255,255,255,.06)', borderRadius: 30, padding: '30px 36px'}}>תזכורת: מחר ב-10:30</div>
           <div style={{display: 'flex', justifyContent: 'center', marginTop: 40}}>
