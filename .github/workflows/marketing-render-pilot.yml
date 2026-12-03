@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'tools/remotion-pilot/**'
+      - 'tools/marketing-readiness/**'
       - '.github/workflows/marketing-render-pilot.yml'
 permissions:
   contents: read
@@ -36,3 +37,16 @@ jobs:
           .venv/bin/python audio-and-media.py
           npm run render
           .venv/bin/python check_output.py
+  isolated-publishing-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Exercise private transfer, durable claims and evidence using only fixtures
+        working-directory: tools/marketing-readiness
+        run: node --test *.test.mjs
