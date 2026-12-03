@@ -1,5 +1,7 @@
 # Scheduled agents
 
+> Current roster, scheduled-task prompts and state: `docs/15-scheduled-tasks.md`.
+
 The roster lives in `agents/registry.json`; each agent's instructions are in `routines/agents/<id>.md`, with shared rules in `routines/agents/_common.md`.
 
 | Agent | Trigger | Job |
