@@ -48,6 +48,7 @@ for bar in range(6):
  for j in [0,2]:
   render(start+j*beat,.19,.105,0,lambda q:np.sin(2*np.pi*(49*q+1.4*(1-np.exp(-24*q))))*np.minimum(1,q/.004)*np.exp(-24*q))
 fades=np.minimum(1,time/.15)*np.minimum(1,(length-time)/.8)
-mix=np.tanh(mix*2.8)*fades[:,None]*.72
+mix=np.tanh(mix*2.8)*fades[:,None]*.72*3.04
+assert np.max(np.abs(mix)) < .89, "score gain staging exceeds the headroom limit"
 with wave.open(str(root/'public/media/tori-original-score.wav'),'wb') as f:
  f.setparams((2,2,rate,0,'NONE','not compressed'));f.writeframes((mix*32767).astype('<i2').tobytes())
