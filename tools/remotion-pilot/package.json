@@ -1,0 +1,1 @@
+{"name":"director-reel-studio","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test render-contract.test.mjs","render":"node render.mjs"},"dependencies":{"@remotion/bundler":"4.0.548","@remotion/renderer":"4.0.548","remotion":"4.0.548","react":"19.3.1","react-dom":"19.3.1"}}
