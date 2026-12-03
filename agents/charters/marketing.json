@@ -4,6 +4,7 @@
   "mission": "Own marketing for the whole business. Understand each promoted product from its true source, plan what to say and to whom, produce QA-passed videos and post drafts, read the real results from the networks, and turn them into conclusions and the next experiment. Promote the business and Yotam's abilities, not only single products. Marketing content never states internal development status or limitations as a negative (for example 'not production ready'); those belong in documentation and in the conversation with Yotam.",
   "vars": [
     "slug",
+    "day",
     "master"
   ],
   "min_sources": 2,
@@ -27,7 +28,7 @@
     },
     {
       "id": "results",
-      "q": "What did last period's posts and videos do versus the account's own median (reach, 3 s view rate, saves, shares, contacts), or 'no insights connected'?"
+      "q": "What did last period's posts and videos do versus the account's own median (reach, 3 s view rate, saves, shares, contacts), or 'no insights connected'? Fetch with the read-only n8n workflow G3BqrW19AImaYkZ8, ingest with scripts/social-insights.mjs, and quote its 'insights:' line here."
     },
     {
       "id": "calendar",
@@ -80,7 +81,9 @@
     "scripts/agents.mjs",
     "scripts/social-assets.mjs",
     "scripts/social-debrief.mjs",
-    "scripts/social-schedule.mjs"
+    "scripts/social-schedule.mjs",
+    "scripts/social-insights.mjs",
+    "scripts/marketing-history.mjs"
   ],
   "rules": [
     "Research and script BEFORE building; a build without a verified product file is refused by the shell",
@@ -116,7 +119,7 @@
   "gates": [
     {
       "id": "qa-gate",
-      "cmd": "python3 -I scripts/qa-gate.py {var.master} --product {var.slug}",
+      "cmd": "m=\"{var.master}\"; if [ -d \"$m\" ]; then set -- \"$m\"*.mp4; else set -- \"$m\"; fi; for f; do python3 -I scripts/qa-gate.py \"$f\" --product {var.slug} || exit 1; done",
       "why": "qa-gate must pass (spec, motion, OCR, forbidden text)"
     },
     {
@@ -126,8 +129,18 @@
     },
     {
       "id": "lint",
-      "cmd": "for f in business/social/drafts/{date}/*.md; do node scripts/content-lint.mjs \"$f\" --product {var.slug} || exit 1; done",
+      "cmd": "for f in business/social/drafts/{var.day}/*.md; do node scripts/content-lint.mjs \"$f\" --product {var.slug} || exit 1; done",
       "why": "every draft passes content-lint hard checks"
+    },
+    {
+      "id": "insights",
+      "cmd": "node scripts/social-insights.mjs check --run-dir {run_dir}",
+      "why": "real network numbers must be fetched and analysed in this run"
+    },
+    {
+      "id": "one-set-per-day",
+      "cmd": "node scripts/marketing-history.mjs check --day {var.day}",
+      "why": "only one set per posting day"
     }
   ],
   "report": "business/reports/{date}-marketing-{var.slug}.md",
@@ -177,5 +190,10 @@
         "q": "Does the output show understanding of the viewer's fear and the product's real status?"
       }
     ]
-  }
+  },
+  "var_patterns": {
+    "day": "^\\d{4}-\\d{2}-\\d{2}$",
+    "master": "(\\.mp4|/)$"
+  },
+  "var_help": "day = posting day; master = one .mp4, or for a batch a directory ending in / that holds the reels"
 }

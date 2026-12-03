@@ -28,3 +28,6 @@ business/runs/
 
 # social asset inbox: media stays local, only the ledger is committed
 business/social/assets/inbox/
+
+# own-account insight rows are re-fetched every run
+business/social/posts.jsonl

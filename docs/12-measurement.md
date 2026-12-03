@@ -9,7 +9,7 @@ Goal: never be blind. Every agent is measured at six layers, from "did it run" t
 | 3 Hard checks | Is the output allowed to be shown? | deterministic pass/fail: draft status, claim traceable verbatim to the product file, no forbidden text, no invented social proof, numbers labelled, feed cut, hashtags, one link, language | `content-lint.mjs` (content); `demand-analyze.mjs` and `demand-match.mjs` tests (demand) |
 | 4 Quality | Is it good? | independent grader (a different agent that did not write it) scores a fixed rubric 0-5 with evidence. A noisy proxy: keep `n`, never trust it alone | grader run, score stored with `--quality` |
 | 5 Verdicts | Does Yotam accept it? | approved / edited (with edit ratio) / rejected / published per item. **This is the ground truth for layer 4** | `agent-metrics.mjs outcome` |
-| 6 Outcomes | Did it move the business? | Instagram/Facebook insights (reach, saves/reach, shares, link clicks) into D2R `metric` records; leads, quotes, wins in D2R | n8n insights branch (not connected yet), `d2r-ingest.mjs` |
+| 6 Outcomes | Did it move the business? | Instagram/Facebook insights (reach, saves/reach, shares, link clicks) into D2R `metric` records; leads, quotes, wins in D2R | read-only n8n workflow `G3BqrW19AImaYkZ8` -> `social-insights.mjs` (Instagram works since 3 Dec 2026; Facebook needs a page token; 3 s view rate not fetched), `d2r-ingest.mjs` |
 
 ## Rules
 - A number with fewer than 5 runs or 5 verdicts is shown as "too little data to judge". No trends, no conclusions.
