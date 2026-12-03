@@ -9,6 +9,8 @@ Source: CLAUDE.md, `.claude/skills/social-content/SKILL.md` and Yotam's messages
 - Every draft passes `scripts/content-lint.mjs`, then waits for Yotam's per-post approval.
 
 ## Never
+- Hooks that promise an outcome the product does not guarantee (3 Dec 2026 audit: "the slot does not stay empty"; the verified fact is that it is offered to the next person on the waitlist).
+- A demo scene without the "נתוני דמו" label, or a full desktop screenshot inside a vertical reel where its text is unreadable (crop and enlarge instead).
 - Invented testimonials, reviews, customers or numbers; claims outside the verified list (Tori: no payments/invoicing).
 - AI-generated people, places or UI text; AI-drawn product screens.
 - Internal status as a negative in marketing copy ("not production ready").

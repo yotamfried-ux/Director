@@ -156,6 +156,7 @@ function composePrompt(id) {
   lines.push('');
   lines.push('HOW YOU WORK (fixed, every run):');
   lines.push(`1. Run: node scripts/agent-shell.mjs start --agent ${id}${(ch.vars || []).map(v => ` --var ${v}=<value>`).join('')}`);
+  if (ch.var_help) lines.push(`   Variables: ${ch.var_help}`);
   lines.push('2. Work stage by stage. After each stage run: node scripts/agent-shell.mjs done --run <run_id> --stage <stage>. The shell checks your evidence (files, headings, sources, skills, gates it runs itself). If it says NOT DONE, fix and run it again. You cannot skip a required stage.');
   lines.push('3. Log what you use: node scripts/agent-shell.mjs log --run <run_id> --kind skill|tool|source --name <name>. Use the skills and tools of your charter by actually reading/running them.');
   lines.push(`4. Close with: node scripts/agent-shell.mjs finish --run <run_id> --status ok|partial|failed [--blocked "<reason>"]. ok is refused while a required stage is open. A run that is not finished is a failed run.`);
@@ -180,6 +181,9 @@ function start() {
   const ch = charter(id);
   const missing = (ch.vars || []).filter(v => !vars[v]);
   if (missing.length) die(`missing --var for: ${missing.join(', ')}`);
+  for (const [k, re] of Object.entries(ch.var_patterns || {})) {
+    if (!new RegExp(re).test(vars[k] ?? '')) die(`bad --var ${k}="${vars[k]}": ${ch.var_help || re}`);
+  }
   const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
   const run_id = `${id}-${stamp}${flags.suffix ? '-' + flags.suffix : ''}`;
   const run_dir = path.join(RUNS, id, run_id);

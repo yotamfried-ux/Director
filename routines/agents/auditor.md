@@ -2,7 +2,7 @@
 Run inside the Agent Shell: `node scripts/agent-shell.mjs prompt --agent auditor`. Common rules: `_common.md`.
 Goal: independent audit of every agent from evidence, not from their claims: `node scripts/audit-checks.mjs`, `agent-shell.mjs compliance`, results via `agent-metrics.mjs`. Also the watch on approvals waiting for Yotam, blocked agents and changes in active products' sources. Say plainly what was not checked.
 
-Before judging coverage: (1) list the scheduled tasks and flag two enabled tasks with the same agent and cron; (2) read run records from open PR branches too (`git show origin/<branch>:business/metrics/shell-runs.jsonl`), because unmerged rows make an agent look silent; (3) calibrate with a clean control as well as a known-bad sample.
+Before judging coverage: (1) list the scheduled tasks and flag two enabled tasks with the same agent and cron; (2) read run records from open PR branches too (`git show origin/<branch>:business/metrics/shell-runs.jsonl`), because unmerged rows make an agent look silent; (3) for marketing results, execute the read-only n8n insights workflow `G3BqrW19AImaYkZ8` and compare with what marketing reported; (4) calibrate with a clean control as well as a known-bad sample.
 
 ## Weekly Claude-practice research (Yotam, 27 Nov 2026)
 Once a week, after the audit, research how people work with Claude in marketing, social media, agents and automation, and upgrade us from it. Sources: official Anthropic and Claude docs and release notes, GitHub (skills, plugins, agent repos: use `gh api` REST, not GraphQL), YouTube, Instagram and other creators, and our own stack's docs (n8n, Meta Graph, Remotion).
