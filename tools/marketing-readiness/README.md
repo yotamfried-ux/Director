@@ -1,0 +1,8 @@
+# Director marketing readiness: isolated checks only
+
+Run `node --test *.test.mjs` using Node 24 in this directory. Test data is synthetic; no provider traffic or credentials. The Remotion proof runs separately with only already-public demo input. It uploads no artifacts.
+
+- The outbox uses one SQLite file on a single host and requires deployment-owned account bindings. It starts paused, atomically reserves each platform, binds caption and asset hashes, expires old jobs, and holds a platform on uncertain receipts. Do not use a shared network filesystem or treat this proof as a hosted queue. The fixture enables only Tori Hebrew; English layout proof elsewhere is not product-language or publishing approval.
+- The spool is an owner-private directory for bounded, digest-checked files on the same host. The fixture publisher is an injected fake; no n8n, R2, Graph or D2R adapter is attached. The released render needs actual secure delivery and independently verified asset/caption provenance before a production claim.
+- The evidence screen consumes matched same-age observations without crossing product, platform, locale, objective or measurement definition; it recommends an independent retest or a hold, not authority to publish or change configuration.
+- Before rollout: verify durable private render delivery, credentials outside public CI, known source releases and commercial audio rights, provider-specific receipt reconciliation, real metric ingestion, operational pause, and repeated end-to-end execution. Do not add real account IDs, asset URLs, credentials, or production run data to this directory.
